@@ -16,6 +16,7 @@ public class Platos {
         }
     }
     public double getPrecio(){
+
         return precio;
     }
 }

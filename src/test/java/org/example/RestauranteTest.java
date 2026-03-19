@@ -138,9 +138,9 @@ public class RestauranteTest {
         Bebidas bebidaP = new Bebidas("coca", 23);
         Pedido pedido = new Pedido();
         //se comprobara el espacio inicial con el espacio despues de intentar agregar la bebida
-        int inicio = pedido.getBebidas().size();
+        int inicio = pedido.cantidadItems();
         pedido.agregarBebida(bebidaP,1);
-        assertEquals(inicio+1, pedido.getBebidas().size());
+        assertEquals(inicio+1, pedido.cantidadItems());
     }
 
     @Test
@@ -148,9 +148,9 @@ public class RestauranteTest {
         Platos platoP= new Platos("Pastel", 23);
         Pedido pedido = new Pedido();
         //se comprobara el espacio inicial con el espacio despues de intentar agregar el plato
-        int inicio = pedido.getPlatos().size();
+        int inicio = pedido.cantidadItems();
         pedido.agregarPlato(platoP,1);
-        assertEquals(inicio+1, pedido.getPlatos().size());
+        assertEquals(inicio+1, pedido.cantidadItems());
     }
 
 }

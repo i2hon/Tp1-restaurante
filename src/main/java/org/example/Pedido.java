@@ -4,18 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Pedido {
-    private List<ItemPedidoBebida> bebidas;
-    private List<ItemPedidoPlato> platos;
+    private List<ItemPedido> pedido;
     private boolean confirmar;
 
     public Pedido(){
-        bebidas = new ArrayList<>();
-        platos = new ArrayList<>();
+        pedido = new ArrayList<>();
         confirmar = false;
     }
+
     public void agregarBebida(Bebidas b, int cantidad){
         if(confirmar==false){
-            bebidas.add(new ItemPedidoBebida(b, cantidad));
+            pedido.add(new ItemPedidoBebida(b, cantidad));
         }
         else{
             throw new IllegalStateException("no se puede agregar bebidas a un pedido confirmado");
@@ -24,7 +23,7 @@ public class Pedido {
 
     public void agregarPlato(Platos p, int cantidad){
         if(confirmar==false) {
-            platos.add(new ItemPedidoPlato(p, cantidad));
+            pedido.add(new ItemPedidoPlato(p, cantidad));
         }
         else{
             throw new IllegalStateException("no se puede agregar platos a un pedido confirmado");
@@ -36,25 +35,31 @@ public class Pedido {
 
     public double precioBebida(){
         double total=0;
-        for(ItemPedidoBebida B: bebidas){
-            total+=(B.getBebida().getPrecio())*B.getCantidad();
+        for(ItemPedido P: pedido){
+            total+=P.totalBebidas();
 
         }
         return  total;
     }
     public double precioPlato(){
         double total=0;
-        for(ItemPedidoPlato P: platos){
-            total+=(P.getPlato().getPrecio())*P.getCantidad();
+        for(ItemPedido P: pedido){
+            total+=P.totalPlatos();
 
         }
         return  total;
     }
 
-    List<ItemPedidoBebida> getBebidas(){
-        return bebidas;
+    public double Total(){
+        double total=0;
+        for(ItemPedido P: pedido){
+            total+=P.calcularTotal();
+
+        }
+        return  total;
     }
-    List<ItemPedidoPlato> getPlatos(){
-        return platos;
+
+    int cantidadItems(){
+        return this.pedido.size();
     }
 }

@@ -1,26 +1,18 @@
 package org.example;
 
-public class ItemPedidoBebida {
+public class ItemPedidoBebida extends ItemPedido{
     private Bebidas bebida;
-    private int cantidad;
 
     public ItemPedidoBebida(Bebidas bebida, int cantidad){
-        validadrCantidad(cantidad);
+        super(cantidad);
         this.bebida = bebida;
-        this.cantidad = cantidad;
     }
 
-    private void validadrCantidad(int cantidad) {
-        if(cantidad<=0){
-            throw new IllegalStateException("la cantidad no puede ser negativa o 0");
-        }
+    public double totalBebidas() {
+        return calcularTotal();
     }
 
-    public Bebidas getBebida(){
-        return bebida;
-    }
-
-    public int getCantidad(){
-        return cantidad;
+    public double calcularTotal(){
+        return bebida.getPrecio()*cantidad;
     }
 }

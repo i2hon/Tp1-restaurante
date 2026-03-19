@@ -24,7 +24,7 @@ public class Pago {
         double total = bebidas + platos;
 
         //Descuento
-        total = this.descuento(total);
+        total = this.descuento(total,bebidas,platos);
 
         //total con propina
         total += total * propina;
@@ -37,11 +37,11 @@ public class Pago {
         }
     }
 
-    public double descuento(double total){
+    public double descuento(double total, double bebidas, double platos){
         if(tarjeta.equalsIgnoreCase(VISA)){
-            total -= pedido.precioBebida() * 0.03;
+            total -= bebidas * 0.03;
         } else if(tarjeta.equalsIgnoreCase(MASTERCARD)){
-            total -= pedido.precioPlato() * 0.02;
+            total -= platos * 0.02;
         } else if(tarjeta.equalsIgnoreCase(COMARCA_PLUS)){
             total -= total * 0.02;
         }
